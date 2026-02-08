@@ -1,0 +1,355 @@
+# Django Basics – Day 1 Lecture Notes
+
+## 1️⃣ Why We Create a Virtual Environment
+
+* To keep project dependencies **separate**
+* Avoid conflicts between different Django versions
+* Makes projects clean and professional
+
+---
+
+## 2️⃣ Steps to Create a Django Project
+
+### Step 1: Open Terminal
+
+### Step 2: Create & Activate Virtual Environment
+
+* Create virtual environment
+* Activate it before installing Django
+
+### Step 3: Create Django Project
+
+Command:
+
+```
+django-admin startproject project_name
+```
+
+📌 This command creates **pre-installed default files**
+📌 Every file has its **own specific function**
+
+---
+
+## 3️⃣ Default Django Project Structure (Overview)
+
+* `manage.py` → Project management commands
+* `settings.py` → Project settings
+* `urls.py` → URL routing
+* `wsgi.py / asgi.py` → Server & deployment related files
+
+---
+
+## 4️⃣ Working of Django (MVT Architecture)
+
+### 🔹 MVT = Model – View – Template
+
+```
+User
+ ↓
+Django
+ ↓
+URL
+ ↓
+View  ←→  Model  ←→  Database
+ ↓
+Template
+ ↓
+User
+```
+
+---
+
+## 5️⃣ Explanation of MVT Components
+
+### 🟢 Model
+
+* Connects with **Database**
+* Handles data logic
+* Fetches & stores data
+
+### 🔵 View
+
+* Acts as a **bridge** between Model and Template
+* Receives request from URL
+* Gets data from Model
+* Sends data to Template
+
+### 🟡 Template
+
+* Handles **UI / HTML**
+* Displays data to the user
+
+---
+
+## 6️⃣ Story Line of MVT (Request–Response Cycle)
+
+1. User sends request
+2. Django receives request
+3. Django searches matching URL
+4. URL sends request to View
+5. View requests data from Model
+6. Model connects with Database
+7. Model sends data back to View
+8. View sends data to Template
+9. Template displays response to User
+
+---
+
+## 7️⃣ URL Configuration (Step 1)
+
+### Creating a URL in `urls.py`
+
+Example:
+
+```python
+path('home/', view.home)
+```
+
+📌 `path()` is used to define URLs
+📌 `view.home` means calling the `home` function inside `views.py`
+📌 Dot (`.`) refers to the **current directory/module**
+
+---
+
+## 8️⃣ Important Notes
+
+* Django follows **MVT**, not MVC
+* View controls the complete flow
+* URLs decide which view will handle the request
+
+---
+-------------------------------TO Execute Project ---------------------------------
+  python manage.py runserver
+
+  when control s press it automatically load project
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Lecture 2:
+      from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("Hello, Django!")
+
+  
+
+---
+
+## 📌 What is this code?
+
+This code is a **Django View**.
+A **view** handles the request and returns a response to the user.
+
+---
+
+## 🔹 Line-by-Line Explanation
+
+### 1️⃣ Importing HttpResponse
+
+```python
+from django.http import HttpResponse
+```
+
+* `django.http` → Django module for handling HTTP requests & responses
+* `HttpResponse` → Used to send a **response back to the browser**
+* Without this, Django cannot return text or HTML to the user
+
+📌 Think of `HttpResponse` as:
+
+> “What message should I send back to the user?”
+
+---
+
+### 2️⃣ Creating the View Function
+
+```python
+def home(request):
+```
+
+* `home` → Name of the view (can be anything)
+* `request` → Object that stores **user request data**
+
+  * browser info
+  * request type (GET / POST)
+  * user data
+
+📌 Django **automatically passes** `request` when a user visits a URL.
+
+---
+
+### 3️⃣ Returning a Response
+
+```python
+return HttpResponse("Hello, Django!")
+```
+
+* Sends **text response** to the browser
+* `"Hello, Django!"` is what the user sees on the screen
+* Response type = **HTTP Response**
+
+📌 This is the **final step** of the request–response cycle.
+
+---
+
+## 🔁 Complete Flow (Story Style – MVT)
+
+1. User opens URL → `/home`
+2. Django checks `urls.py`
+3. URL connects to `home` view
+4. `home(request)` runs
+5. View returns `HttpResponse`
+6. Browser displays **Hello, Django!**
+
+---
+
+## 🔗 How URL Connects to This View
+
+```python
+path('home/', views.home)
+```
+
+* `'home/'` → URL path
+* `views.home` → Calls this view function
+
+---
+
+## 🧠 Key Points to Remember (Exam / Interview)
+
+* ✔ View is a **Python function**
+* ✔ It always takes `request` as a parameter
+* ✔ It must return an **HttpResponse**
+* ✔ View acts as a **bridge** between URL & Template/Model
+
+---
+
+## 🟢 When Do We Use This Type of View?
+
+* Testing Django setup
+* Simple responses
+* Learning Django basics
+* APIs (JSON response later)
+
+---
+
+If you want, next I can explain:
+
+* 🔸 `render()` vs `HttpResponse()`
+* 🔸 How to send **HTML template**
+* 🔸 How to pass **data from view to template**
+* 🔸 Function-based vs Class-based views
+
+Just tell me 😊
+
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Lecture 3:
+  # Django Template Notes (Only Required Content)
+
+## Create a Template File
+
+* Create a **templates** folder
+* Template contains **HTML, CSS, and JavaScript**
+* Create **home.html** inside the templates folder
+
+---
+
+## How to Execute the Template (Using View)
+
+* Use **render()** in the view
+* **Do NOT use HttpResponse** for HTML pages
+
+```python
+from django.shortcuts import render
+
+def home(request):
+    return render(request, 'home.html')
+```
+
+> `HttpResponse` is used for plain text, not for templates
+
+---
+
+## Configure settings.py (Template Path)
+
+* Open **settings.py**
+* Add the **templates directory path** in `TEMPLATES`
+* In **DRF settings**, also add the template path
+
+---
+
+## Step-by-Step Process
+
+1️⃣ Create **templates** folder
+2️⃣ Create **home.html** inside templates
+3️⃣ Go to **urls.py** and add the URL path
+4️⃣ Go to **views.py** and add the view function
+5️⃣ Go to **settings.py** and add the template path
+6️⃣ Go to **settings.py** and add **DRF template path**
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+Lecture 4:use of bootsrap in django 
+          add the CDN to the html file
+4.1 ---->  django static files:
+4.2 -----> create static folder in the project newborn
+4.3 -----> create css folder and images folder
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+django static files  sepecial  configuation  
+add static root for static files
+STATIC_ROOT= BASE_DIR / 'static' 
+2---STATICFILES_DIRF=[ 
+
+]
+provide the path of static folder
+STATIC_URL = 'static/'
+STATIC_ROOT= BASE_DIR / 'static'
+STATICFILES_DIRF=[
+'newborn/static'
+]
+
+on the top of html_file used tag {%load static%}
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+django apps-----------------------> are created to Module of website
+like ---> aithentication  and login are separate module
+like ----> product logic in separate app
+like ----> cart logic in separate app
+like ----> payment logic in separate app
+it make the project Structure and easy to manage 
+python manage.py startapp app1
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Lecture 7:
+django admin panel:
+in the view of app 
+run command for migration -----> python manage.py migrate ------> CRUD admin panel are created
+URL----> goes ---url.py ----->path('admin/', admin.site.urls)--->/admin --- 
+also create super user why ??
+create superuser
+python manage.py createsuperuser -----muhammadadnan ----> email---> adnannawazk080@gmail.com ----> password---> [PASSWORD]
+PASSWORD--->Django123@@
+
+----> than goes to again admin panel and login with super user credentials
+by this you can add ---> user ---> group ---> permission ---> model ---> model data
+
+--------------
+Lecture 8:
+django Model----->
+write a loogic to create and fecth data from database
+   from django.db import models
+
+class Employee(models.Model):
+   first_name=models.CharField(max_length=100)
+   last_name=models.CharField(max_length=100)
+   photo=models.ImageField(upload_to='images/')
+   designation=models.CharField(max_length=100)
+   email_address=model.EmailField(max_length=20,unique=True)
+   phone_number=model.CharField(max_length=12,blank=True)
+   create_at=models.DateTimeField(auto_now_add=True)
+   update_at=models.DateTimeField(auto_now=True)
+than we take migration
+python manage.py makemigrations
+python manage.py migrate
+
+important --->add app name into setting.py INSTALLED_APPS 
+install pillow to manage the images in db or models
